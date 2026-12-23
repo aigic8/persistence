@@ -1,0 +1,14 @@
+services:
+  persistence:
+    build: .
+    container_name: persistence
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/persistence.db
+    volumes:
+      - persistence_data:/data
+
+volumes:
+  persistence_data:
